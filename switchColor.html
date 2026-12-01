@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Switcher</title>
+    <head>
+        <style>
+            *{
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            #container{
+                background-color: rgb(6, 160, 109);
+                height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                flex-direction: column;
+                /* width: 100vh; */
+            }
+            #parent{
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                flex-direction: column;
+                padding: 30px;
+                /* margin-top: 20%; */
+            } 
+            /* #parent:hover{
+                border: 2px solid white;
+            } */
+            
+            .parentBox{
+                margin-top: 40px;
+                display: flex;
+                justify-content:center;
+                align-items: center;
+                margin-bottom: 40px;
+                background-color: #1111;
+            }
+            h2{
+                font-size: 2rem;
+                color: black;
+            }
+            .boxOne{
+                display: flex;
+                justify-content:center;
+                align-items: center;
+                height: 70px;
+                width: 80px;
+                border: 3px solid white;
+                margin: 1rem;
+            }
+            #boxOne > button {
+                padding: 0.5rem;
+                border-radius: 0.4rem;
+                cursor: pointer;
+                transition: transform 0.25s ease, background-color 0.25s ease;
+            }
+            
+            #boxOne :hover {
+                transform: scale(1.08);
+            }
+            #Red:hover{
+                background-color: #d1001f;
+                 color: pink;
+            }
+            #Green:hover{
+                background-color: #004526;
+                 color: pink;
+            }
+            #Blue:hover{
+                background-color: #00008B;
+                 color: pink;
+            }
+            #White:hover{
+                background-color: #ffff;
+                 color: pink;
+            }
+            #Black:hover{
+                background-color: #000000;
+                color: pink;
+            }
+            </style>
+</head>
+<body style="color: #fff;">
+    <!-- <div id="container"> -->
+        <div id="parent" class="divBoxParent">
+            <h2>Color Scheme Switcher</h2>
+            <div class="parentBox">
+                    <button id="Red" class="boxOne"> Red</button>
+                
+                    <button id="Green" class="boxOne"> Green</button>
+                
+                    <button id="Blue" class="boxOne"> Blue</button>
+                
+                    <button id="White" class="boxOne"> White</button>
+
+                    <button id="Black" class="boxOne"> Black</button>
+                
+            </div>
+            <h2>try to click one of the box to <br> change  the bg color in that way </h2>
+        </div>
+    <!-- </div> -->
+</body>
+<script>
+    const button = document.querySelectorAll('.boxOne');
+    const body = document.querySelector('body');
+
+    button.forEach(function (button) {
+        button.addEventListener('click', function (e){
+            if(e.target.id === "Red"){
+                body.style.backgroundColor = '#d1001f'
+            }
+            if(e.target.id === "Green"){
+                body.style.backgroundColor = '#004526'
+            }
+            if(e.target.id === "Blue"){
+                body.style.backgroundColor = '#00008B'
+            }
+            if(e.target.id === "White"){
+                body.style.backgroundColor = '#ffff'
+            }
+            if(e.target.id === "Black"){
+                body.style.backgroundColor = '#000000'
+            }
+        })
+    })
+
+</script>
+</html>
