@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+
+        .box{
+            display: flex;
+            justify-content: center;
+            margin: 20px;
+            padding: 12px;
+            align-items: center;
+            font-size: rem;
+        }
+        .box > button {
+            font-size: 2rem;
+            margin: 12px;
+            padding: 12px;
+            border-radius: 20px;
+        }
+    </style>
+  </head>
+  <body style="background-color: #212121; color: aliceblue">
+    <p class="box">
+        <button type="button" id="divBut">Click to get div</button>
+        <button type="button" id="RemoveDivBut">click to remove div </button>
+        <button type="button" id="AddColor">edit color </button>
+  </p>
+  </body>
+  <script>
+    // const div = document.createElement('div')
+    // div.style.backgroundColor = "red";
+    // div.style.padding = "20px";
+    // div.style.margin = "20px";
+    // div.style.width = "200px";
+    // const addText = document.createTextNode("DIV");
+    // div.appendChild(addText);
+    // document.body.appendChild(div);
+    // function CreateDiv(NameDiv) {
+    //   const div = document.createElement("div");
+    //   div.style.backgroundColor = "red";
+    //   div.style.padding = "20px";
+    //   div.style.margin = "20px";
+    //   div.style.width = "200px";
+    //   div.appendChild(document.createTextNode(NameDiv))
+    //   document.body.appendChild(div);
+    // }
+    // console.log(document.getElementById('divBut'));
+    document.getElementById('divBut').addEventListener('click', function (e){
+    let div = document.createElement("div");
+    div.setAttribute('id','RedDiv')
+      div.style.backgroundColor = "red";
+      div.style.padding = "20px";
+      div.style.margin = "20px";
+      div.style.width = "200px";
+      div.appendChild(document.createTextNode("Div"))
+      document.body.appendChild(div);
+    })
+
+    document.getElementById('AddColor').addEventListener('click', function (e){
+        let getElement = document.getElementById('RedDiv')
+        getElement.style.backgroundColor = "blue"
+    })
+
+    document.getElementById('RemoveDivBut').addEventListener('click', function (e){
+           let Rdiv = document.querySelector('div')
+           Rdiv.remove()
+    })
+
+
+
+  </script>
+</html>

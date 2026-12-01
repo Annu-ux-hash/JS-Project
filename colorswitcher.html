@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        #container{
+            background-color: rgb(72, 72, 72);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            flex-direction: column;
+            /* width: 100vh; */
+        }
+        #parent{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            flex-direction: column;
+            padding: 30px;
+            /* margin-top: 20%; */
+        } 
+        #parent:hover{
+            border: 2px solid white;
+        }
+
+        .parentBox{
+            margin-top: 40px;
+            display: flex;
+            justify-content:center;
+            align-items: center;
+            margin-bottom: 40px;
+            background-color: #1111;
+        }
+        h2{
+            font-size: 2rem;
+            color: black;
+        }
+        #boxOne{
+            display: flex;
+            justify-content:center;
+            align-items: center;
+            height: 70px;
+            width: 80px;
+            border: 3px solid white;
+            margin: 1rem;
+        }
+        #boxOne > button {
+            padding: 0.5rem;
+            border-radius: 0.4rem;
+            cursor: pointer;
+            transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+
+        #boxOne :hover {
+            transform: scale(1.08);
+        }
+        #RedBut:hover{
+            background-color: #d1001f;
+        }
+        #Green:hover{
+            background-color: #004526;
+        }
+        #Blue:hover{
+            background-color: #00008B;
+        }
+        #White:hover{
+            background-color: #ffff;
+        }
+    </style>
+</head>
+<body style="color: #fff;">
+    <div id="container">
+        <div id="parent" class="divBoxParent">
+            <h2>Color Scheme Switcher</h2>
+            <div class="parentBox">
+                <div id="boxOne" class="RED">
+                    <button id="RedBut"> Red</button>
+                </div>
+                <div id="boxOne" class="Green">
+                    <button id="Green"> Green</button>
+                </div>
+                <div id="boxOne" class="Blue">
+                    <button id="Blue"> Blue</button>
+                </div>
+                <div id="boxOne" class="White">
+                    <button id="White"> White</button>
+                </div>
+            </div>
+            <h2>try to click one of the box to <br> change  the bg color in that way </h2>
+    </div>
+    <script>
+        document.getElementById('RedBut').addEventListener('click', function (e){
+            console.log("Button clicked");
+        let getElement = document.getElementById('container')
+        getElement.style.backgroundColor = " #d1001f"
+    })
+        document.getElementById('Green').addEventListener('click', function (e){
+            console.log("Button clicked");
+        let getElement = document.getElementById('container')
+        getElement.style.backgroundColor = "#004526"
+    })
+        document.getElementById('Blue').addEventListener('click', function (e){
+            console.log("Button clicked");
+        let getElement = document.getElementById('container')
+        getElement.style.backgroundColor = "#00008B"
+    })
+        document.getElementById('White').addEventListener('click', function (e){
+            console.log("Button clicked");
+        let getElement = document.getElementById('container')
+        getElement.style.backgroundColor = " #ffff"
+    })
+    </script>
+</div>
+</body>
+</html>
